@@ -19,7 +19,7 @@ export const DATA = {
     url: "https://thehomelabber.io",
   location: "Ede, Netherlands",
   locationLink: "https://www.google.com/maps/place/Ede",
-  description: "I’m passionate about networking, Linux, virtualization, and automation. Through this website, I share my knowledge, projects, and experiences to help others and document my own journey.",
+  description: "I run a homelab and enjoy working with Linux, networks, and servers. Here I write about what I build, use, and learn.",
   
   avatarUrl: "/images/about/me.jpeg",
   skills: [
