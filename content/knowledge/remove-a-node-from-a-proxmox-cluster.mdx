@@ -1,6 +1,6 @@
 ---
 title: "Remove a Node from a Proxmox Cluster"
-summary: "Remove a node from a Proxmox cluster with `pvecm delnode`, then check the cluster status and quorum."
+summary: "Remove a node with pvecm delnode, then check the remaining Proxmox cluster."
 category: "Proxmox"
 updatedAt: "2026-10-21"
 ---
@@ -50,7 +50,7 @@ Check that the remaining nodes are present and the cluster has quorum.
 
 ## Sources
 
-The instructions in this article have been checked against the official Proxmox VE documentation:
+For the full procedure and command details, see:
 
 - [Cluster Manager: Remove a Cluster Node](https://pve.proxmox.com/pve-docs/chapter-pvecm.html#_remove_a_cluster_node) — prerequisites, shutting down the node before removal, and reinstalling before joining a cluster again. Read the complete procedure for additional steps that apply to your setup, including Ceph and configuration cleanup.
 - [Cluster Manager: Corosync External Vote Support](https://pve.proxmox.com/pve-docs/chapter-pvecm.html#_corosync_external_vote_support) — quorum and QDevice configuration, including removing the QDevice before changing cluster membership.

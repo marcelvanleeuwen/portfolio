@@ -1,15 +1,15 @@
 ---
 title: "AutoCAD Shortcuts and Commands Cheat Sheet"
-summary: "20 useful AutoCAD shortcuts and commands for drawing, editing, copying, navigation, and cleanup, with practical tips for everyday use."
+summary: "20 AutoCAD shortcuts and commands for drawing, editing, copying, and cleaning up drawings."
 category: "AutoCAD"
 updatedAt: "2026-10-24"
 ---
 
-Keyboard shortcuts and command aliases help you work in AutoCAD while keeping your other hand on the mouse. This cheat sheet collects the 20 shortcuts and commands covered in CAD Intentions' video, with brief explanations and a few practical notes.
+These 20 AutoCAD shortcuts and commands come from a video by CAD Intentions. Each entry has a short explanation.
 
 ## How to use this cheat sheet
 
-The key combinations below follow AutoCAD for Windows. Shortcuts and aliases can differ on macOS or in a customized installation.
+These shortcuts are for AutoCAD on Windows. They may differ on macOS or if you have changed your settings.
 
 Press key combinations such as **Ctrl + 1** together. For letter commands such as `PL`, type the letters in the command line and press **Enter**. In a sequence such as `Z`, **Enter**, `E`, **Enter**, confirm each step separately.
 
@@ -28,17 +28,17 @@ Type each alias below and press **Enter**.
 
 | Alias | Command | What it does |
 | --- | --- | --- |
-| `MA` | MATCHPROP | Copies properties from a source object to one or more destination objects. |
-| `PE` | PEDIT | Edits polylines, including closing them and modifying their vertices. |
+| `MA` | MATCHPROP | Copies properties from one object to other objects. |
+| `PE` | PEDIT | Edits polylines, including closing them and changing their corners. |
 | `PL` | PLINE | Creates connected line and arc segments as a single polyline. |
 | `TR` | TRIM | Trims portions of objects at cutting boundaries. |
 | `H` | HATCH | Adds a hatch pattern or fill to an enclosed area. |
 | `DI` | DIST | Measures the distance and coordinate differences between two points. |
 | `S` | STRETCH | Stretches portions of objects selected with a crossing selection. |
-| `CO` | COPY | Creates copies of selected objects within the drawing. |
+| `CO` | COPY | Copies selected objects in the drawing. |
 | `RO` | ROTATE | Rotates selected objects around a base point. |
 
-For `MA`, select the object whose properties you want to copy first, then select the destination objects.
+For `MA`, first select the object to copy properties from. Then select the objects that should receive them.
 
 For `STRETCH`, use a crossing window to select the vertices you want to move. Objects selected entirely inside the window generally move instead of stretching.
 
@@ -63,7 +63,7 @@ When both drawings use the same coordinate system:
 4. Switch to the destination drawing and press **Ctrl + V**.
 5. Enter `0,0` as the insertion point.
 
-This places the copied geometry at matching coordinates. Check that the drawings use compatible units and the same UCS before relying on this workflow.
+The copied objects should now have the same coordinates. First check that both drawings use matching units and the same UCS.
 
 ## Save, zoom, and clean up
 
@@ -81,7 +81,7 @@ Select the intended suggestion, or type `QSAVE` or `NCOPY` in full. **Ctrl + S**
 
 ### Purge unused definitions
 
-Use `PURGE` to review unused items before removing them. It can reduce clutter and drawing size when preparing a file for handover. It does not remove duplicate geometry or replace checking the drawing itself.
+Use `PURGE` to check and remove unused items. This can make the drawing file smaller before you share it. It does not remove duplicate objects, so you still need to check the drawing.
 
 ## Sources
 

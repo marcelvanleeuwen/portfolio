@@ -1,13 +1,13 @@
 ---
 title: "Update Next.js with pnpm and Git"
-summary: "Update Next.js, test your website, and deploy the changes with a GitHub pull request."
+summary: "Update Next.js with pnpm, test the website, and use a GitHub pull request to merge the changes."
 category: "Web Development"
 updatedAt: "2026-10-21"
 ---
 
 This guide shows how to update a Next.js website with pnpm and Git. First, make the update on a separate branch. Then test the website, merge the changes, and deploy it again.
 
-This example updates Next.js from 16.1.1 to 16.4.2. For a future update, use the version you want to install and read its release notes.
+This example updates Next.js from 16.1.1 to 16.4.2. For a different update, change the version numbers and read the release notes.
 
 ## 1. Open your project
 
@@ -61,7 +61,7 @@ Commit both files. This helps your server install the same versions as your comp
 
 The `--save-exact` option saves the version without a `^` or `~` before it.
 
-Check any messages about Node.js, React, or plugin versions. Fix version conflicts before you continue.
+Read any messages about Node.js, React, or plugin versions. Fix version conflicts before continuing.
 
 ## 4. Check the update
 
@@ -79,7 +79,7 @@ pnpm audit
 
 Fix errors before you publish the update. Read any warnings too. A warning does not always stop the build, but it may need attention later.
 
-A successful build does not mean every security issue is fixed. The audit may still report issues in other packages.
+The build can pass even if the audit finds security issues in other packages.
 
 ## 5. Test the website locally
 

@@ -1,6 +1,6 @@
 ---
 title: "Install and Configure FluxCD"
-summary: "Install FluxCD on a Talos Kubernetes cluster, connect GitHub, and manage your first configuration through Git. Includes kubeconfig setup, tokens, and troubleshooting."
+summary: "Install FluxCD on Talos, connect it to GitHub, and apply your first configuration from Git."
 category: "Kubernetes"
 updatedAt: "2026-10-21"
 ---
@@ -30,7 +30,7 @@ chmod 600 "$HOME/.kube/homelab.yaml"
 export KUBECONFIG="$HOME/.kube/homelab.yaml"
 ```
 
-Check connectivity and confirm the selected cluster:
+Check the connection and the selected cluster:
 
 ```bash
 kubectl config current-context
@@ -55,13 +55,13 @@ flux --version
 flux check --pre
 ```
 
-Resolve any failed checks before continuing. The precheck includes verifying that your Kubernetes version is compatible with the installed Flux version. [Flux installation](https://fluxcd.io/flux/installation/)
+Fix any failed checks before continuing. These checks also confirm that your Kubernetes version works with the installed Flux version. [Flux installation](https://fluxcd.io/flux/installation/)
 
 ## 4. Prepare GitHub
 
 Create a private GitHub repository named `k8s-cluster` if it does not already exist. You can also reuse an existing repository.
 
-For this workflow, create the repository first so you can explicitly limit a fine-grained token to that repository.
+Create the repository first. You can then give the token access to just that repository.
 
 ### Create a Personal Access Token
 
@@ -74,13 +74,13 @@ Open [GitHub → New fine-grained token](https://github.com/settings/personal-ac
 5. Set **Contents** to **Read and write**. **Metadata** automatically receives read access.
 6. Click **Generate token** and copy the secret value using the copy icon.
 
-GitHub displays the secret value only immediately after creation. You can inspect or edit an existing token later, but you cannot retrieve its secret value again.
+GitHub shows the token value only once, when you create it. You can change its settings later, but you cannot view the value again.
 
 With `--token-auth=false`, Flux uses the token during bootstrap to register an SSH deploy key. The cluster then uses that deploy key to read Git. The token needs administration permissions to create the key. [GitHub bootstrap and token permissions](https://fluxcd.io/flux/installation/bootstrap/github/)
 
 ## 5. Bootstrap Flux
 
-Run the following command in the terminal session where you configured your kubeconfig:
+Run this in the terminal where you set up your kubeconfig:
 
 ```bash
 flux bootstrap github \
@@ -134,7 +134,7 @@ kubectl get events -n flux-system --sort-by=.lastTimestamp
 
 ## 7. Manage your first configuration through Git
 
-A namespace is a small example that demonstrates the complete Git-to-Kubernetes workflow without deploying an application or exposing a service.
+Start with a namespace to test how Flux applies a file from Git to your cluster.
 
 ### Fetch the bootstrap files locally
 
@@ -180,7 +180,7 @@ resources:
 
 If the latter file already exists, add only `./demo-namespace.yaml` to its existing `resources` list. Keep the other resources. The `./flux-system` entry ensures that Flux continues to include its own configuration.
 
-A `kustomization.yaml` file lists the resources for Kustomize to build. The Flux resource of type `Kustomization` in `gotk-sync.yaml` controls which Git path is applied, the reconciliation interval, and whether resources removed from Git are deleted from the cluster.
+The `kustomization.yaml` file lists the files Kustomize should use. The Flux `Kustomization` in `gotk-sync.yaml` sets the Git path, how often Flux checks it, and whether removing a file from Git also removes its resource from the cluster.
 
 ### Validate, commit, and synchronize
 
@@ -195,9 +195,9 @@ flux reconcile kustomization flux-system --with-source
 kubectl get namespace gitops-demo
 ```
 
-`kubectl kustomize` builds the manifests locally without applying them to the cluster. The reconcile command asks Flux to fetch and process the latest Git revision immediately. Without this command, Flux still synchronizes at its configured interval.
+`kubectl kustomize` builds the manifests on your Mac without changing the cluster. The reconcile command tells Flux to check Git and apply changes now. Otherwise, Flux waits until its next scheduled check.
 
-Commit subsequent changes in the same way. Manual changes to managed resources may be reverted during the next reconciliation. With `prune: true`, removing a manifest from Git can also delete its resource from the cluster. Only remove a namespace when its contents can also be deleted. [Flux Kustomization](https://fluxcd.io/flux/components/kustomize/kustomizations/)
+Save later changes in Git the same way. If you change a resource directly in the cluster, Flux may change it back at its next check. With `prune: true`, removing a manifest from Git can also delete its resource from the cluster. Only remove a namespace when its contents can also be deleted. [Flux Kustomization](https://fluxcd.io/flux/components/kustomize/kustomizations/)
 
 ## 8. Troubleshooting
 
@@ -219,7 +219,7 @@ This indicates invalid characters in the token, such as a copied newline. Copy t
 
 ### Git push returns 403 Permission denied
 
-Your Git credentials may lack repository permissions or use an outdated login. Authenticate again with the correct account:
+Your Git login may have expired or may not have access to the repository. Sign in again with the correct account:
 
 ```bash
 gh auth login --hostname github.com --git-protocol https --web
@@ -240,7 +240,7 @@ git commit -m "Initial commit"
 git push -u origin main
 ```
 
-This example is intended for a new, empty repository without a README. The bootstrap workflow above does not require you to initialize a local repository: Flux creates the bootstrap commit itself.
+Use this example only for a new, empty repository without a README. You do not need this step for the bootstrap instructions above, because Flux makes the first commit.
 
 ### Flux pods remain Pending
 

@@ -1,13 +1,13 @@
 ---
 title: "Install Talos on Proxmox with Omni"
-summary: "Build a single-node Talos Kubernetes cluster on Proxmox with Omni, then connect from your Mac using Homebrew and kubectl."
+summary: "Set up a Talos Kubernetes VM on Proxmox with Omni and connect from your Mac."
 category: "Kubernetes"
 updatedAt: "2026-10-21"
 ---
 
 This guide builds a small Kubernetes homelab with one Talos virtual machine on Proxmox. Omni manages the installation and cluster configuration. On a MacBook, we install the tools with Homebrew and connect using kubectl.
 
-The installation used Talos 1.13.10 and an existing hosted Omni account. Installing the Omni server itself is outside the scope of this guide. For other releases, select a Talos and Kubernetes combination supported by Omni; menu names and configuration fields may change.
+This setup used Talos 1.13.10 and an existing hosted Omni account. The guide does not cover installing an Omni server. For other versions, check which Talos and Kubernetes versions Omni supports. Menu names and settings may also differ.
 
 ## 1. Understand the setup
 
@@ -21,7 +21,7 @@ The installation used Talos 1.13.10 and an existing hosted Omni account. Install
 
 Talos is managed through an API rather than a traditional SSH session. With Omni, the machine connects to your management environment through SideroLink. [About Omni](https://docs.siderolabs.com/omni/overview/what-is-omni)
 
-A single node is useful for learning, but has no redundancy. Restarting the VM also interrupts the applications running on it.
+With one node, there is no second node to take over. Restarting the VM stops its applications too.
 
 ## 2. Generate installation media in Omni
 
@@ -44,7 +44,7 @@ Use the image generated for your own Omni environment so the machine can registe
 
 Normal NFSv4 client volumes do not require an additional NFS extension. The `nfs-utils` extension provides rpcbind and rpc.statd for NFSv3 locking. The `nfsd` extension is for NFS server functionality, rather than accessing a share on a NAS. [Official extension list](https://github.com/siderolabs/extensions)
 
-Also check the desired extensions in the machine's Omni configuration. Including an extension in the boot ISO alone is not a check that it will remain in the installed system. Manage the installed extensions through Omni. [Manage extensions in Omni](https://docs.siderolabs.com/omni/infrastructure-and-extensions/install-talos-linux-extensions)
+Also check the extensions in the machine's Omni settings. An extension in the boot ISO may not stay in the installed system. Use Omni to manage the installed extensions. [Manage extensions in Omni](https://docs.siderolabs.com/omni/infrastructure-and-extensions/install-talos-linux-extensions)
 
 ### ISO or disk image?
 
@@ -70,7 +70,7 @@ Use these settings as a starting point:
 | System disk | For example, 40 GB |
 | Network | VirtIO, connected to your LAN bridge |
 
-The 40 GB disk is a choice for this example, rather than an official minimum. Follow the controller guidance for your Talos release. If you included `qemu-guest-agent`, enable **VM → Options → QEMU Guest Agent** in Proxmox. [Talos Proxmox guide](https://docs.siderolabs.com/talos/v1.13/platform-specific-installations/virtualized-platforms/proxmox)
+The 40 GB disk is an example, not the official minimum. Follow the controller guidance for your Talos release. If you included `qemu-guest-agent`, enable **VM → Options → QEMU Guest Agent** in Proxmox. [Talos Proxmox guide](https://docs.siderolabs.com/talos/v1.13/platform-specific-installations/virtualized-platforms/proxmox)
 
 Start the VM from the ISO and open its console. The Talos dashboard should display its version, IP address, and SideroLink connection. A DHCP reservation is useful for keeping the VM's address predictable.
 
@@ -91,7 +91,7 @@ Omni handles this workflow. Do not also run a separate manual sequence with `tal
 
 ### Allow applications on the single node
 
-Control-plane nodes normally prevent ordinary application workloads from being scheduled. For this single-node Talos 1.13 setup, add a configuration patch in Omni targeting the control-plane machines:
+Control-plane nodes normally do not run ordinary applications. To allow them on this single-node Talos 1.13 setup, add this patch for the control-plane machines in Omni:
 
 ```yaml
 cluster:
@@ -176,7 +176,7 @@ If kubectl reports:
 error: unknown command "oidc-login" for "kubectl"
 ```
 
-The kubeconfig is requesting an authentication plugin that is missing from your Mac. Install it and try again:
+The kubeconfig needs a login plugin that is missing from your Mac. Install it and try again:
 
 ```bash
 brew install kubelogin
@@ -204,7 +204,7 @@ On Omni-enrolled machines, the maintenance API is only reachable through SideroL
 
 ### Kubeconfig stops working after changing directories
 
-A relative path is resolved from your current working directory. Set an absolute path instead:
+A relative path depends on which folder you are in. Use the full path instead:
 
 ```bash
 export KUBECONFIG="$HOME/.kube/homelab.yaml"
@@ -223,4 +223,4 @@ On a single control-plane node, check the scheduling patch from step 4. Other po
 
 ## Next steps
 
-You now have a Talos VM managed by Omni and a MacBook configured to access Kubernetes. NFS storage still needs separate Kubernetes configuration: selecting an extension does not create a StorageClass or PersistentVolumeClaim. Setting up a provisioner or CSI driver is a useful follow-up guide.
+You can now manage the Talos VM through Omni and use kubectl from your Mac. NFS storage still needs its own setup in Kubernetes. Adding an extension does not create a StorageClass or PersistentVolumeClaim. You will need to set up a storage provisioner or CSI driver separately.

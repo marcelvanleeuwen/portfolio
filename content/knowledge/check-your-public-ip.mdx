@@ -1,11 +1,11 @@
 ---
 title: "Check Your Public IP from the Terminal"
-summary: "Find your public IP with curl, check IPv4 and IPv6, and understand the result when using a VPN or hosting services at home."
+summary: "Check your public IP with curl and see how IPv4, IPv6, and a VPN affect the result."
 category: "Networking"
 updatedAt: "2026-10-21"
 ---
 
-When troubleshooting a homelab, it helps to know which public IP address your connection uses. You can check it from a terminal without opening your router settings.
+You can check your public IP from a terminal without opening your router settings. This is useful when checking a connection in your homelab.
 
 ## Before you start
 
@@ -19,7 +19,7 @@ Run:
 curl https://ipinfo.io/ip
 ```
 
-The response contains the source IP address that IPinfo sees for this request. For example:
+The result is the IP address that IPinfo sees when you connect. For example:
 
 ```text
 203.0.113.42
@@ -56,7 +56,7 @@ curl -6 -fsS --max-time 10 https://ipinfo.io/ip
 
 The IPv6 command requires working IPv6 connectivity. If it fails while IPv4 works, check whether your device, router, and provider support IPv6 on this connection.
 
-Without `-4` or `-6`, the result depends on the connection curl establishes.
+Without `-4` or `-6`, curl may use either type of connection.
 
 ## Understand the result
 
@@ -69,7 +69,7 @@ Run the command on the device you want to check. A server, laptop, or container 
 - **IPv6:** Devices can have their own globally routable IPv6 addresses, so the result may differ between devices.
 - **Dynamic address:** Your provider may change your public IP over time. Dynamic DNS can help keep a hostname up to date.
 
-Knowing the address does not prove that a service is reachable from outside. Firewall rules, port forwarding, and your provider's network still affect incoming connections. With carrier-grade NAT (CGNAT), ordinary port forwarding on your home router alone is generally insufficient for incoming IPv4 access.
+Knowing your IP does not mean a service can be reached from outside. Firewall rules, port forwarding, and your provider can still block incoming connections. If your provider uses carrier-grade NAT (CGNAT), port forwarding on your router alone will usually not allow incoming IPv4 connections.
 
 ## Troubleshooting
 
