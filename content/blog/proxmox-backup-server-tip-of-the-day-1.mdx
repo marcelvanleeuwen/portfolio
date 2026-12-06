@@ -3,21 +3,21 @@ title: "Proxmox Backup Server Tip of the Day"
 publishedAt: "2026-07-29"
 updatedAt: "2024-07-29"
 author: "MvL"
-summary: "Proxmox Backup Server – Tip of the Day."
+summary: "Removing a datastore configuration with the Proxmox Backup Server command line."
 category: "Proxmox Backup Server"
 image: "/images/blog/datastor.jpeg"
 ---
 
-Today I wanted to remove a datastore from my Proxmox Backup Server. I searched through the web interface but couldn’t find a remove option anywhere.
+Today I wanted to remove a datastore from Proxmox Backup Server. I could not find the option in the web interface.
 
-After a bit of searching, I discovered that in the latest versions of Proxmox Backup Server, you can remove the datastore configuration from the `Menu` --> `Administration` --> `Shell` with the following command:
+I found a command for removing the datastore configuration. Open the shell under **Administration → Shell** and run:
 
 ```bash
 proxmox-backup-manager datastore remove nvme_4TB
 ```
 
-This command removes the datastore from the PBS configuration.
+In this example, the datastore is called `nvme_4TB`. Replace that with your datastore name.
 
-It took me a while to find, so I hope this tip saves someone else some time.
+The command removes the datastore from the PBS configuration.
 
-![datastor](/images/blog/datastor.jpeg)
+![Proxmox Backup Server datastore](/images/blog/datastor.jpeg)

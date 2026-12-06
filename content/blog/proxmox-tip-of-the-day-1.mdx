@@ -3,31 +3,29 @@ title: "Proxmox – Tip of the Day"
 publishedAt: "2026-04-25"
 updatedAt: "2026-04-25"
 author: "MvL"
-summary: "Full NVMe storage blocks VM migrations—a reminder to plan storage headroom in a Proxmox cluster." 
+summary: "Full NVMe storage is stopping me from migrating VMs between Proxmox nodes."
 category: "Proxmox VE"
 image: "/images/blog/storage_full.png"
 ---
 
-Running into a classic homelab / cluster problem lately…
+My NVMe storage is full, so I cannot migrate my VMs to another node in the cluster.
 
-My NVMe storage is completely full, which means I can’t migrate my VMs to another node in the cluster. Normally not a big deal until you need to reboot after a kernel update 😅
+That becomes a problem when a node needs a reboot after a kernel update. Without enough space to move the VMs, I would have to stop them first.
 
-Right now, that’s exactly the situation: I should restart my Proxmox nodes, but without migration capability, that would mean downtime for running workloads. Not ideal.
+Extra NVMe storage is expensive, so I have put the kernel packages on hold for now:
 
-To make it worse: with current NVMe prices, just “adding more storage” isn’t exactly a fun or cheap fix either…
-
-As a temporary workaround, I’ve held back kernel updates to avoid forced reboots:
-
+```bash
 apt-mark hold proxmox-kernel-*
+```
 
-And when I’m ready again, I can simply re-enable updates with:
+When I am ready to update them again:
 
+```bash
 apt-mark unhold proxmox-kernel-*
+```
 
-Not a long term solution, but it buys me some time until I fix the storage bottleneck.
+This is temporary. I still need to fix the storage problem and catch up on updates.
 
-Looking ahead, I’m planning to move towards a Ceph setup.
+I am also planning to try Ceph. For now, I need to leave more free space for migrations.
 
-Moral of the story: always plan more headroom than you think you need especially with NVMe in clustered environments.
-
-![ubiquiti-logo](/images/blog/storage_full.png)
+![Full storage in Proxmox](/images/blog/storage_full.png)

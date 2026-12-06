@@ -3,16 +3,16 @@ title: "Proxmox – Tip of the Day"
 publishedAt: "2026-04-12"
 updatedAt: "2026-04-12"
 author: "MvL"
-summary: "Expanding LVM-based swap in Proxmox—a few commands, no rebuild required."
+summary: "How to add space to an LVM swap volume on a Proxmox host."
 category: "Proxmox VE" 
 image: "/images/blog/summary.png"
 ---
 
-Did you know that if you’re using LVM partitions in your Proxmox cluster, resizing your swap space is actually super straightforward?
+If your Proxmox host uses an LVM logical volume for swap, you can increase its size.
 
-Instead of rebuilding or migrating anything, you can simply expand your swap volume on the fly and bring it back online in just a few commands.
+This example adds 2 GB to `/dev/pve/swap`. Check that this is your swap volume and that the volume group has enough free space first.
 
-Here’s how it works:
+The commands:
 
 ```bash
 swapoff -a
@@ -21,15 +21,13 @@ mkswap /dev/pve/swap
 swapon -a
 ```
 
-A quick breakdown:
+What they do:
 
-- swapoff -a -->safely disables swap
-- lvresize --> increases the logical volume size (in this example +2G)
-- mkswap --> reinitializes the swap space
-- swapon -a --> re-enables all swap defined in fstab
+- `swapoff -a` turns off all swap.
+- `lvresize` adds 2 GB to the swap logical volume.
+- `mkswap` prepares the resized volume for swap.
+- `swapon -a` turns on the swap listed in `/etc/fstab`.
 
-Just make sure nothing critical is relying heavily on swap during the change.
-
-Small trick, big convenience when managing storage in Proxmox clusters.
+Make sure there is enough free RAM before turning swap off.
 
 ![pbs-screenshot](/images/blog/summary.png)

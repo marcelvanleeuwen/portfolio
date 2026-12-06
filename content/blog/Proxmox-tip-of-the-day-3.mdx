@@ -3,14 +3,14 @@ title: "Proxmox - Tip of the Day - How to Remove a Node"
 publishedAt: "2026-10-18"
 updatedAt: "2026-10-18"
 author: "MvL"
-summary: "Learn how to remove a node from a Proxmox cluster using pvecm delnode."
+summary: "The steps I used to remove a node from my Proxmox cluster."
 category: "Proxmox"
 image: "/images/blog/quorum.jpg"
 ---
 
-I recently wanted to remove a node because I wanted to try something with that hardware. But I did not know how to do it. After some searching, I found the command to remove a node from a Proxmox cluster. As far as I know, you cannot do this through the web interface.
+I wanted to remove a node from my Proxmox cluster so I could use the hardware for something else. I found the `pvecm delnode` command and used these steps.
 
-1. Of course, first move all VMs and LXC containers to another node before removing the node.
+1. Move all VMs and LXC containers to another node first.
 
 2. Shut down the node you want to remove. It must stay off during the removal process.
 
@@ -41,7 +41,5 @@ I recently wanted to remove a node because I wanted to try something with that h
 6. Check that the remaining nodes are present and the cluster has quorum.
 
     <i>A cluster normally needs at least three nodes to keep quorum when one node goes offline. In a two-node cluster without a QDevice, shutting down one node causes the other to lose quorum. You will need extra steps before you can remove the node.</i>
-
-And that’s it!
 
 ![quorum](/images/blog/quorum.jpg)
