@@ -1,17 +1,9 @@
 ---
-title: "Install Argo CD on Kubernetes"
+title: "Install Argo CD"
 summary: "Install Argo CD, connect through a local port forward, and register a Git repository."
 category: "Kubernetes"
-updatedAt: "2026-10-21"
+updatedAt: "2026-12-06"
 ---
-
-You need a working cluster, sufficient resources, and kubectl access with permission to install cluster-wide resources. Check your current context before installing:
-
-```bash
-kubectl config current-context
-```
-
-The installation below follows Argo CD's stable manifest, which changes over time. Pin a reviewed release for repeatable deployments. [Official getting started guide](https://argo-cd.readthedocs.io/en/stable/getting_started/)
 
 Install Argo CD CLI on MacOS
 
@@ -46,25 +38,8 @@ Login via the CLI:
 argocd login localhost:8080 --insecure
 ```
 
-Add a private repository (optional):
+Add repo:
 
 ```sh
-argocd repo add git@github.com:YOUR-ACCOUNT/YOUR-REPOSITORY.git --ssh-private-key-path ~/.ssh/id_ed25519
+argocd repo add git@github.com:repo/repo.git --ssh-private-key-path ~/.ssh/id_ed25519 --upsert
 ```
-
-Keep the port-forward running in its own terminal and open `https://localhost:8080`. Use `admin` with the initial password. The default certificate may be self-signed; `--insecure` in the CLI example is for this local bootstrap connection. Use trusted TLS for regular remote access.
-
-After login, change the initial password:
-
-```bash
-argocd account update-password
-```
-
-Then remove the bootstrap secret when it is no longer needed:
-
-```bash
-kubectl delete secret argocd-initial-admin-secret -n argocd
-```
-
-Use a repository-scoped, preferably read-only deploy key for the optional SSH repository connection. Registering a repository does not deploy an application; create an Argo CD Application that points to your manifests next.
-

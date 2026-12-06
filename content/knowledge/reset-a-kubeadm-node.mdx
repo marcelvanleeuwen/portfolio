@@ -1,41 +1,83 @@
 ---
-title: "Reset a kubeadm Node"
+title: "Reset Kubernetes cluster"
 summary: "Reset a disposable Ubuntu Kubernetes node and understand which configuration kubeadm leaves behind."
 category: "Kubernetes"
-updatedAt: "2026-10-21"
+updatedAt: "2026-12-06"
 ---
 
-This guide is for disposable Ubuntu nodes installed with kubeadm. It does not apply to Talos/Omni. Resetting a control plane can destroy cluster state; take required backups and plan node removal before proceeding. Do not run these commands on a cluster you intend to keep.
+Warning: These commands permanently remove Kubernetes cluster configuration and local workload data from the node.
 
-## Reset a node
+### Run the following steps on every control-plane and worker node:
 
-Run on the node you intend to reset:
-
-```bash
-sudo kubeadm reset
+```sh
+sudo kubeadm reset -f
 ```
 
-Read the confirmation prompt and any reported errors. Kubeadm performs best-effort cleanup, including local stacked-etcd member cleanup where applicable. External etcd and application data require separate handling.
-
-## Understand what remains
-
-Kubeadm does not clean the CNI configuration, user kubeconfigs, or kube-proxy's iptables, nftables, and IPVS rules. Do not flush all firewall rules: unrelated host networking can be affected. Follow the cleanup procedure for the installed CNI and kube-proxy version if needed. [Official kubeadm reset reference](https://kubernetes.io/docs/reference/setup-tools/kubeadm/kubeadm-reset/)
-
-If this node is being rebuilt and the CNI configuration is no longer needed, inspect it first:
-
-```bash
-sudo ls -la /etc/cni/net.d
+```sh
+sudo systemctl stop kubelet
 ```
 
-Only after confirming that it belongs to the discarded installation, remove that configuration:
-
-```bash
-sudo rm -rf /etc/cni/net.d
+```sh
+sudo rm -rf /etc/kubernetes
 ```
 
-Remove or archive only the kubeconfig for the discarded cluster. Do not delete your entire `~/.kube` directory if it contains other cluster configurations.
+```sh
+sudo rm -rf /var/lib/etcd
+```
 
-## Rebuild or rejoin
+Run this command only on control-plane nodes, as etcd data is stored there.
 
-For a completely fresh lab, recreating the disposable VM can be simpler than manually deleting runtime directories and network interfaces. Otherwise, resolve reset errors and follow [the kubeadm installation guide](/knowledge/install-kubernetes-on-ubuntu-with-kubeadm) before rejoining.
+```sh
+sudo rm -rf /var/lib/kubelet
+```
 
+```sh
+sudo rm -rf /var/lib/cni
+```
+```sh
+sudo rm -rf /etc/cni
+```
+
+```sh
+sudo rm -rf $HOME/.kube
+```
+
+### Remove CNI network interfaces:
+
+```sh
+sudo ip link delete cni0 2>/dev/null
+```
+
+```sh
+sudo ip link delete flannel.1 2>/dev/null
+```
+
+```sh
+sudo ip link delete kube-ipvs0 2>/dev/null
+```
+
+### Clean iptables:
+
+Warning: The following commands remove all iptables rules on the node, including rules unrelated to Kubernetes.
+
+```sh
+sudo iptables -F
+```
+
+```sh
+sudo iptables -t nat -F
+```
+
+```sh
+sudo iptables -t mangle -F
+```
+
+```sh
+sudo iptables -X
+```
+
+### Reboot each node:
+
+```sh
+sudo reboot
+```

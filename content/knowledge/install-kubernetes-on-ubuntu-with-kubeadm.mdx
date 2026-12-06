@@ -1,24 +1,20 @@
 ---
-title: "Install Kubernetes on Ubuntu with kubeadm"
+title: "Install Kubernetes on bare metal"
 summary: "Prepare Ubuntu nodes, configure containerd, and create a Kubernetes cluster with kubeadm."
 category: "Kubernetes"
-updatedAt: "2026-10-21"
+updatedAt: "2026-12-06"
 ---
-
-This is the Ubuntu and kubeadm installation route, not the Talos/Omni route. Run node preparation on every node, but initialize only the first control plane. The source guide uses Ubuntu Server 26.04 LTS and Kubernetes 1.36; these are example versions rather than a claim that they are the latest.
-
-Check the [official kubeadm prerequisites](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/) and [container runtime guidance](https://kubernetes.io/docs/setup/production-environment/container-runtimes/) for your selected versions. Containerd's configuration layout differs between major versions. Ensure its CRI plugin is enabled and its cgroup driver matches kubelet.
 
 ### Before you begin:
 
 - A compatible Linux host. This guide uses Ubuntu Server 26.04 LTS.
-- 2GB or more RAM
+- 4GB or more RAM
 - 2 CPUs or more for control plane machines
 - Full network connectivity
 - Unique hostname, MAC address
 - Required Kubernetes ports must be open between the control-plane and worker nodes
 
-### Preferred Operating System: 
+### Preferred Operating System:
 
 Ubuntu Server 26.04 LTS
 
@@ -29,7 +25,7 @@ Perform the following steps on every control-plane and worker node before initia
 - Install Ubuntu Server
 - Configure a static IP address during installation
 - Set the timezone
-  
+
   ```sh
   sudo timedatectl set-timezone Europe/Amsterdam
   ```
@@ -41,7 +37,7 @@ Perform the following steps on every control-plane and worker node before initia
 ### Update Ubuntu Server:
 
 ```sh
-sudo apt-get update && sudo apt-get upgrade -y 
+sudo apt-get update && sudo apt-get upgrade -y
 ```
 Reboot the node if a kernel update was installed.
 
@@ -50,7 +46,7 @@ Reboot the node if a kernel update was installed.
 ```sh
 sudo hostnamectl set-hostname "new-hostname"
 ```
-example: k8s-cp-1
+*example: k8s-cp-1*
 
 Check the hostname
 
@@ -139,7 +135,7 @@ sudo containerd config dump | grep SystemdCgroup
 
 ### Add Kubernetes repository:
 
-This guide uses Kubernetes v1.36. If you use a different Kubernetes minor version, update the repository URL accordingly.
+This guide uses Kubernetes v1.37. If you use a different Kubernetes minor version, update the repository URL accordingly.
 
 Add the repository. Adjust the version if necessary.
 
@@ -150,10 +146,10 @@ sudo apt-get install -y ca-certificates curl gpg
 sudo mkdir -p -m 755 /etc/apt/keyrings
 ```
 ```sh
-curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.36/deb/Release.key | sudo gpg --dearmor -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
+curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.37/deb/Release.key | sudo gpg --dearmor -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
 ```
 ```sh
-echo 'deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.36/deb/ /' | sudo tee /etc/apt/sources.list.d/kubernetes.list
+echo 'deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.37/deb/ /' | sudo tee /etc/apt/sources.list.d/kubernetes.list
 ```
 
 Verify that the Kubernetes repository was added successfully.
@@ -162,7 +158,7 @@ Verify that the Kubernetes repository was added successfully.
 cat /etc/apt/sources.list.d/kubernetes.list
 ```
 
-example: deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.36/deb/ /
+*example: deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.37/deb/ /*
 
 Update the package index.
 
@@ -207,13 +203,15 @@ If you are logged in as the root user, set the following environment variable in
 export KUBECONFIG=/etc/kubernetes/admin.conf
 ```
 
-example: error: error loading config file "/etc/kubernetes/admin.conf": open /etc/kubernetes/admin.conf: permission denied
+*example: error: error loading config file "/etc/kubernetes/admin.conf": open /etc/kubernetes/admin.conf: permission denied*
 
 If you accidentally set KUBECONFIG as a regular user, you may get a permission error. Remove it with:
 
 ```sh
 unset KUBECONFIG
 ```
+
+Install Flannel by following the [Configure cluster networking](/knowledge/configure-kubernetes-networking#install-the-flannel-cni-plugin) guide, then continue with adding worker nodes.
 
 ### Add a worker node to the cluster:
 
@@ -233,8 +231,3 @@ On the control-plane node or management machine, verify that the worker node joi
 ```sh
 kubectl get nodes
 ```
-
-## Continue with networking and access
-
-Nodes may remain NotReady until the pod network is installed. Follow [Configure Kubernetes Networking](/knowledge/configure-kubernetes-networking), then [Install kubectl on macOS](/knowledge/install-kubectl-on-macos) and [Configure Kubernetes Access on macOS](/knowledge/configure-kubernetes-access-on-macos).
-

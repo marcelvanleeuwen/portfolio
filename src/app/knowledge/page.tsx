@@ -16,7 +16,9 @@ export default async function KnowledgePage({
 }) {
   const { page, q = "", category = "" } = await searchParams;
   const articles = [...allKnowledges]
-    .sort((a, b) => a.title.localeCompare(b.title))
+    .sort((a, b) =>
+      b.updatedAt.localeCompare(a.updatedAt) || a.title.localeCompare(b.title)
+    )
     .map((article) => ({
       title: article.title,
       summary: article.summary,
@@ -39,7 +41,7 @@ export default async function KnowledgePage({
       </PageTitle>
 
       <p className="mb-8 text-sm text-muted-foreground">
-        Practical notes and guides from my homelab.
+        Practical notes and guides from my homelab. Most recently updated first.
       </p>
 
       <KnowledgeIndex articles={articles} page={page} query={q.trim()} category={category} />
