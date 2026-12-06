@@ -1,10 +1,10 @@
 # My Hardware
 
-I am a big fan of Ubiquiti UniFi hardware. I like how the devices work together, but the software is also a big reason why I use it. With UniFi Network, I can manage my gateway, switch, and access points in one place. I can see which devices are connected, check network traffic, and change settings without opening a separate interface for each device.
+I am a big fan of Ubiquiti UniFi hardware and its software. UniFi Network lets me manage my gateway, switch, and access points in one place. I use it to check connections, view traffic, and change settings.
 
-I also like UniFi Drive, the software on my UNAS Pro. It gives me a clear overview of my storage, shared folders, and users. My NAS mainly needs to store files and make them available on my network. I do not need it to run containers or virtual machines, because my Proxmox nodes already do that.
+I use UniFi Drive on my UNAS Pro to manage storage, shared folders, and users. The NAS stores my files. My Proxmox nodes run the applications, containers, and virtual machines.
 
-Below is the hardware I use for my Proxmox nodes, network, storage, cooling, Wi-Fi, and camera.
+This page lists the equipment in my homelab and what I use it for.
 
 ## Hardware overview
 
@@ -30,29 +30,29 @@ Product photos: Ubiquiti, Minisforum, Seagate, Samsung, SilverStone (via [Newegg
 
 ### UDM SE
 
-The UDM SE is the gateway for my home network. It connects my network to the internet and runs UniFi Network, the controller software for my UniFi network devices.
+The UDM SE connects my home network to the internet. It also runs UniFi Network to manage my network devices.
 
-From here, I can manage network settings, check connected devices, and see the status of my switch and access points. I like having this information in one place. It makes it easier to see what is going on when something is not working as expected.
+I use it to change network settings and check my switch, access points, and connected devices. This is also where I look when a connection is not working.
 
 ### USW Aggregation
 
-My Proxmox nodes connect to the USW Aggregation with DAC (Direct Attach Copper) cables. Each connection runs at 10 Gb/s. A DAC cable connects directly to the SFP+ ports, so there is no need for separate transceivers and fibre cables for these connections.
+My Proxmox nodes connect to the USW Aggregation at 10 Gb/s using DAC (Direct Attach Copper) cables. These plug into the SFP+ ports without separate transceivers or fibre cables.
 
-The faster connections are useful when moving data between the nodes. A homelab can generate quite a bit of traffic when several virtual machines and containers are running, so I like having more bandwidth available than a standard 1 Gb/s connection.
+I use these connections to move data between the nodes. They give me more bandwidth than a 1 Gb/s connection.
 
 ## Storage
 
 ### UNAS Pro
 
-The UNAS Pro is my NAS. I use it to store media, backups, and personal files, and to share files over my network. My Proxmox nodes handle the applications, virtual machines, and containers.
+My UNAS Pro stores media, backups, and personal files. I also use it to share files over my network.
 
-I manage the NAS through UniFi Drive. This is where I can create shared folders, manage users, and decide who can access each folder. I can also check how much storage is used and keep an eye on the drives.
+In UniFi Drive, I create shared folders, manage users, and set folder access. I can also check the drives and available space.
 
-I am happy with this setup. Keeping storage and applications on separate systems suits the way I use my homelab.
+I prefer to keep file storage on the NAS and applications on my Proxmox nodes.
 
 ### 5 × Seagate Exos X22 22 TB
 
-My UNAS Pro has five Seagate Exos X22 hard drives, each with a capacity of 22 TB. These are 3.5-inch SATA drives. I use them for my media, backups, and personal files.
+The UNAS Pro contains five Seagate Exos X22 drives. Each is a 3.5-inch SATA drive with a capacity of 22 TB.
 
 Together, the five drives give me **110 TB of raw storage**. The space available for files is lower and depends on the storage layout and formatting.
 
@@ -64,9 +64,7 @@ You can find the technical details in the [Seagate Exos X22 datasheet](https://w
 
 I used to have a CyberPower UPS. When the UniFi UPS 2U came out, I bought it straight away because it looks good alongside the rest of my UniFi hardware.
 
-The UPS provides backup power for my homelab during short power cuts. It has a battery that keeps connected equipment running when the mains power goes off.
-
-The running time depends on how much power the connected equipment uses. The battery cannot keep everything running forever, but it helps prevent a short power cut from immediately turning off the equipment.
+The UPS keeps connected equipment running from its battery during a power cut. How long it lasts depends on the power the equipment uses.
 
 ## Wi-Fi
 
@@ -74,17 +72,17 @@ The running time depends on how much power the connected equipment uses. The bat
 
 I use two U6 Pro access points for Wi-Fi at home. Both are managed through UniFi Network, together with the rest of my network equipment.
 
-I can change Wi-Fi settings, see which clients are connected to each access point, and check their connection details from the same interface. Having two access points lets me provide Wi-Fi in more than one part of the house.
+The two access points provide Wi-Fi in different parts of the house. In UniFi Network, I can change settings and see which devices are connected to each one.
 
 ## Camera
 
 ### G4 Instant
 
-The camera points at my rack so I can keep an eye on it. My rack is in the hallway near the front door, so the camera also lets me see the entrance to my home.
+The G4 Instant points at my rack in the hallway. It also shows the front door, so I can keep an eye on the entrance.
 
-I use a G4 Instant camera with UniFi Protect. Protect is the software for viewing the camera, watching recordings, and changing camera settings.
+I use UniFi Protect to view the camera, watch recordings, and change its settings.
 
-The camera connects over Wi-Fi, so it does not need a network cable. It still needs power. This makes it easier to place somewhere without a wired network connection.
+It connects over Wi-Fi and needs a power cable, but no network cable.
 
 ## Proxmox nodes
 
@@ -92,15 +90,15 @@ The camera connects over Wi-Fi, so it does not need a network cable. It still ne
 
 I have four Minisforum MS-01 systems, each with an Intel Core i9-13900H processor. I use them as Proxmox nodes to run my virtual machines and containers.
 
-I chose these small systems because I wanted to use less power than with my older servers. They do not take up much space, and they have enough processing power for the services I run at home.
+I chose them to use less power than my older servers. They take up less space and have enough processing power for my services.
 
-The MS-01 has built-in 10 Gb/s SFP+ ports. My nodes connect to the USW Aggregation with DAC cables, giving each connection a speed of 10 Gb/s. This is useful when moving data between the nodes.
+I use the built-in 10 Gb/s SFP+ ports to connect them to the USW Aggregation with DAC cables.
 
-Proxmox lets me manage the virtual machines and containers through a web interface. I can give each service the resources it needs, make snapshots before changes, and try things out in a separate virtual machine.
+In the Proxmox web interface, I manage the VMs and containers, assign resources, and take snapshots before changes. I use separate VMs when I want to test software.
 
 ### Memory in my Proxmox nodes
 
-I use Crucial DDR5 SO-DIMM memory in all four MS-01 systems. The memory is divided like this:
+All four MS-01 systems use Crucial DDR5 SO-DIMM memory:
 
 - **Three servers have 64 GB each:** two 32 GB modules per server, so six modules in total.
 - **One server has 96 GB:** two 48 GB modules.
@@ -111,9 +109,9 @@ The two 48 GB modules come from one [96 GB kit, CT2K48G56C46S5](https://www.amaz
 
 ### SSDs in my Proxmox nodes
 
-Each of my four Minisforum MS-01 servers has one Samsung 980 NVMe SSD with a capacity of 1 TB. That is four SSDs in total, with 1 TB of local storage per server.
+Each MS-01 has one Samsung 980 1 TB NVMe SSD. That is four SSDs in total, with 1 TB of local storage per server.
 
-The Samsung 980 is an M.2 SSD that uses PCIe 3.0 and NVMe. These drives are installed inside the servers. My UNAS Pro provides separate storage for media, backups, and personal files.
+These M.2 SSDs use PCIe 3.0 and NVMe. They are installed inside the servers. The UNAS Pro provides separate file storage.
 
 ## Rack shelves
 
@@ -121,7 +119,7 @@ The Samsung 980 is an M.2 SSD that uses PCIe 3.0 and NVMe. These drives are inst
 
 I have three black Extralink shelves in my rack. Each shelf fits a standard 19-inch rack, takes up 1U, and is 350 mm deep.
 
-They give me a place to put equipment that does not have its own rack mounts. The shelves are made of steel and have ventilation slots to let air pass through.
+The steel shelves hold equipment without rack mounts. They have ventilation slots for airflow.
 
 ## Cooling
 
@@ -129,7 +127,7 @@ They give me a place to put equipment that does not have its own rack mounts. Th
 
 I use two SilverStone SST-RCP2B-480 panels to help move air through my racks. Each panel takes up 2U in a standard 19-inch rack and has four 80mm fans.
 
-Each panel has a built-in fan controller with a knob to adjust the speed and a switch to turn the fans on or off. Each fan also has a status LED, so I can check whether it is running. The speed control lets me adjust the airflow and noise level to suit my setup.
+Each panel has a speed control knob and an on/off switch. Each fan has a status LED. I adjust the speed to control airflow and noise.
 
 ---
 
