@@ -1,28 +1,30 @@
 # My Homelab Through the Years
 
-My homelab has changed quite a bit over the years. What started with an old desktop PC grew into several different rack setups. It runs the services I use every day, but it is also where I learn and try new things.
+I started my homelab with an old desktop PC. Over the years, I tried different servers and racks. I use it for my daily services and to learn about Linux, networking, and running servers.
 
 ## The racks in the shed
 
-The photos from **2009**, **2011**, and **2017** show some of my older setups. In 2009, I had a smaller rack with a screen and keyboard on top. The 2011 version had a taller cabinet with more room inside. By 2017, the rack held more equipment and a lot more cables.
+The photos show three of my shed setups. In **2009**, I had a small rack with a screen and keyboard on top. In **2011**, I used a taller cabinet with more space. By **2017**, I had added more equipment and cables.
 
-I had several versions of my racks in the shed, but that was not always a success. Heat was the main problem. In summer, the temperature in the shed could reach **30°C**. The servers added even more heat to a room that was already too warm.
+The shed was not always a good place for servers. In summer, it could reach **30°C** before the servers added their own heat. I installed a large extractor fan, but it could not keep the room cool enough on hot days.
 
-I had a large extractor fan installed to pull the hot air out. It helped, but it was not enough on hot days. Keeping everything cool was a problem I kept coming back to.
+I changed the setup several times, but the heat remained a problem.
 
 ## Moving into the house
 
-When energy prices rose sharply in Europe, I decided to change my setup. I moved from larger servers to Minisforum mini PCs to use less electricity. This was also a good reason to move the racks from the shed into the hallway of my home.
+When electricity prices rose in Europe, I replaced the larger servers with Minisforum mini PCs to reduce power use. I also moved the racks from the shed to the hallway inside my home.
 
-The **2024** photo shows the smaller setup in the house. By **2026**, it had become the two-rack setup I use today. The layout has changed, but the idea is still the same: run the services I need without using more power than necessary.
+The **2024** photo shows the smaller indoor setup. In **2026**, I have two racks in the hallway.
 
-Moving indoors has worked well. The heat from the racks now helps warm the house a little, which is a nice bonus. Since the move, I have had no more heat problems in my racks.
+Since moving indoors, I have had no more heat problems in the racks. The equipment also helps warm the house a little.
 
 ## My setup today
 
-Today, I use Minisforum systems running Proxmox, with UniFi equipment for networking and storage. I keep the full equipment list on the [hardware page](/hardware).
+I run Proxmox on my Minisforum systems and use UniFi for networking and storage. The equipment is listed on my [hardware page](/hardware).
 
-This is still a production homelab. It runs my daily services and [FluxNodes](/flux), so keeping it working matters to me. I also use it to learn, test changes, and work on new projects. I share updates on my [blog](/blog) and keep practical notes in the [wiki](/knowledge).
+My daily services and [FluxNodes](/flux) run here in production. I look after them and keep them up to date. I also use the lab to try software and work on projects.
+
+I write about changes on my [blog](/blog) and put instructions and notes in the [wiki](/knowledge).
 
 ## Rack photos
 
