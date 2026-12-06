@@ -141,6 +141,12 @@
     @apply m-0! mx-1! border rounded-md! px-1.5 py-0.5 bg-muted/60 dark:bg-muted/40 text-[13px]! font-mono text-foreground/90!;
   }
 
+  /* Inline-code spacing must not indent the first line of a code block. */
+  .prose pre code {
+    @apply block m-0! border-0! rounded-none! p-0! bg-transparent!;
+    white-space: pre;
+  }
+
   .prose code::before, .prose code::after {
     @apply content-none!;
   }
