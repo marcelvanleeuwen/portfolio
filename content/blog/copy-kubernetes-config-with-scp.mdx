@@ -1,0 +1,41 @@
+---
+title: "Copy Your Kubernetes Config with SCP"
+publishedAt: "2026-12-06"
+updatedAt: "2026-12-06"
+author: "MvL"
+summary: "A simple command to copy a Kubernetes config from a server to your own computer."
+category: "Kubernetes"
+---
+
+To use `kubectl` from my own computer, I need a kubeconfig file.
+
+This is a small text file with the connection settings for Kubernetes. It contains the cluster's API address, certificate settings for a secure connection, and details about how to log in. It also has a context, which selects the cluster and user to use.
+
+By default, `kubectl` reads this file from `~/.kube/config`. With these settings, I can manage the cluster from my own terminal without logging into the server each time.
+
+I can copy this file from my server with `scp`:
+
+```bash
+scp username@ipAddress:~/.kube/config $HOME/.kube/config
+```
+
+Run this on the computer where you want to use `kubectl`. Here is what each part means:
+
+- `scp` copies a file over an encrypted SSH connection.
+- `username@ipAddress` is the username and IP address of the remote server.
+- `:~/.kube/config` is the file on that server, inside the remote user's home folder.
+- `$HOME/.kube/config` is where the copy is saved on your own computer. `$HOME` means your local home folder.
+
+Replace the username and IP address with your own. The config file must already exist on the server. If the local `.kube` folder does not exist yet, create it first:
+
+```bash
+mkdir -p "$HOME/.kube"
+```
+
+After copying, try:
+
+```bash
+kubectl get nodes
+```
+
+This works if `kubectl` is installed, the cluster address in the config is reachable, and your account has permission to list nodes.
