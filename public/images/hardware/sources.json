@@ -81,5 +81,110 @@
     "manufacturerPage": "https://www.samsung.com/uk/memory-storage/nvme-ssd/980-1tb-nvme-pcie-gen-3-mz-v8v1t0bw/",
     "originalImage": "https://images.samsung.com/is/image/samsung/p6pim/uk/mz-v8v1t0bw/gallery/uk-980-nvme-m2-ssd-mz-v8v1t0bw-399698721?$1164_776_PNG$",
     "credit": "Samsung"
+  },
+  {
+    "file": "previous-xcase-storage-servers.jpeg",
+    "credit": "Marcel van Leeuwen",
+    "imageType": "personal photo",
+    "identification": "X-Case 24-bay storage server cases; brand and bay count confirmed by owner; exact variant unconfirmed"
+  },
+  {
+    "file": "previous-edgerouter-pro.jpeg",
+    "credit": "Marcel van Leeuwen",
+    "imageType": "personal photo",
+    "productPage": "https://dl.ubnt.com/qsg/ERPro-8/ERPro-8_EN.html"
+  },
+  {
+    "file": "previous-usg-pro-4.jpeg",
+    "credit": "Marcel van Leeuwen",
+    "imageType": "personal photo",
+    "productPage": "https://dl.ui.com/datasheets/unifi/UniFi_Security_Gateway_DS.pdf"
+  },
+  {
+    "file": "previous-cloud-key-gen2.jpeg",
+    "credit": "Marcel van Leeuwen",
+    "imageType": "personal photo",
+    "identification": "UniFi Cloud Key Gen2",
+    "productPage": "https://dl.ui.com/qsg/UCK-G2/UCK-G2_EN.html"
+  },
+  {
+    "file": "previous-edgeswitch-24-lite.jpeg",
+    "credit": "Marcel van Leeuwen",
+    "imageType": "personal photo",
+    "identification": "Ubiquiti EdgeSwitch 24 Lite",
+    "productPage": "https://dl.ui.com/qsg/ES-24-Lite/ES-24-Lite_EN.html"
+  },
+  {
+    "file": "previous-synology-rt2600ac.jpeg",
+    "credit": "Marcel van Leeuwen",
+    "imageType": "personal photo",
+    "identification": "Synology RT2600ac",
+    "productPage": "https://www.synology.com/en-global/products/RT2600ac"
+  },
+  {
+    "file": "previous-synology-mr2200ac.jpeg",
+    "credit": "Marcel van Leeuwen",
+    "imageType": "personal photo",
+    "identification": "Synology MR2200ac",
+    "productPage": "https://www.synology.com/en-global/products/MR2200ac"
+  },
+  {
+    "file": "previous-synology-diskstation.jpeg",
+    "credit": "Marcel van Leeuwen",
+    "imageType": "personal photo",
+    "identification": "Five-bay Synology DiskStation; owner suggested DS1524+, exact model unconfirmed"
+  },
+  {
+    "file": "previous-synology-rx1217.jpeg",
+    "credit": "Marcel van Leeuwen",
+    "imageType": "personal photo",
+    "identification": "Synology RX1217",
+    "productPage": "https://www.synology.com/en-global/products/RX1217"
+  },
+  {
+    "file": "previous-synology-m2d18.jpeg",
+    "credit": "Marcel van Leeuwen",
+    "imageType": "personal photo",
+    "identification": "Synology M2D18",
+    "productPage": "https://www.synology.com/en-us/products/M2D18"
+  },
+  {
+    "file": "previous-wd-ultrastar-hc550-18tb.jpeg",
+    "credit": "Marcel van Leeuwen",
+    "imageType": "personal photo",
+    "identification": "WD Ultrastar DC HC550 18 TB",
+    "productPage": "https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/data-center-drives/ultrastar-dc-hc500-series/data-sheet-ultrastar-dc-hc550.pdf"
+  },
+  {
+    "file": "previous-minisforum-um773-lite.jpeg",
+    "credit": "Marcel van Leeuwen",
+    "imageType": "personal photo",
+    "identification": "Minisforum UM773 Lite",
+    "productPage": "https://store.minisforum.com/products/minisforum-um773-lite-mini-pc"
+  },
+  {
+    "file": "previous-aten-lcd-console.jpeg",
+    "credit": "Marcel van Leeuwen",
+    "imageType": "personal photo",
+    "identification": "ATEN MasterView LCD KVM; exact model unconfirmed",
+    "productPage": "https://www.aten.com/global/en/products/kvm/lcd-kvm-switches/"
+  },
+  {
+    "file": "previous-oneplus-phone.jpeg",
+    "credit": "Marcel van Leeuwen",
+    "imageType": "personal photo",
+    "identification": "OnePlus Android phone; likely OnePlus 7 Pro, exact model unconfirmed"
+  },
+  {
+    "file": "previous-apc-ups.jpeg",
+    "credit": "Marcel van Leeuwen",
+    "imageType": "personal photo",
+    "identification": "APC rackmount UPS; exact model and capacity unconfirmed"
+  },
+  {
+    "file": "previous-rackmount-case-open.jpeg",
+    "credit": "Marcel van Leeuwen",
+    "imageType": "personal photo",
+    "identification": "Rackmount server case with lockable front door, drive bays and front fan; exact brand and model unconfirmed"
   }
 ]

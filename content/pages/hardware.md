@@ -129,6 +129,89 @@ I use two SilverStone SST-RCP2B-480 panels to help move air through my racks. Ea
 
 Each panel has a speed control knob and an on/off switch. Each fan has a status LED. I adjust the speed to control airflow and noise.
 
+## Hardware I used before
+
+These are some of the devices from my older setups. The photos are my own. Select a photo to open the full image.
+
+| Photo | Hardware | Details | Notes |
+| :--- | :--- | :--- | :--- |
+| [![X-Case 24-bay storage servers](/images/hardware/previous-xcase-storage-servers.jpeg)](/images/hardware/previous-xcase-storage-servers.jpeg) | X-Case 24-bay storage servers | 2 servers | Storage servers from an older setup |
+| [![Ubiquiti EdgeRouter Pro ERPro-8](/images/hardware/previous-edgerouter-pro.jpeg)](/images/hardware/previous-edgerouter-pro.jpeg) | [Ubiquiti EdgeRouter Pro (ERPro-8)](https://dl.ubnt.com/qsg/ERPro-8/ERPro-8_EN.html) | 1 device | An earlier router in my homelab |
+| [![UniFi Security Gateway Pro USG-PRO-4](/images/hardware/previous-usg-pro-4.jpeg)](/images/hardware/previous-usg-pro-4.jpeg) | [UniFi Security Gateway Pro (USG-PRO-4)](https://dl.ui.com/datasheets/unifi/UniFi_Security_Gateway_DS.pdf) | 1 device | A gateway managed through the UniFi Controller |
+| [![UniFi Cloud Key Gen2](/images/hardware/previous-cloud-key-gen2.jpeg)](/images/hardware/previous-cloud-key-gen2.jpeg) | [UniFi Cloud Key Gen2](https://dl.ui.com/qsg/UCK-G2/UCK-G2_EN.html) | Controller | My earlier UniFi controller |
+| [![Ubiquiti EdgeSwitch 24 Lite](/images/hardware/previous-edgeswitch-24-lite.jpeg)](/images/hardware/previous-edgeswitch-24-lite.jpeg) | [Ubiquiti EdgeSwitch 24 Lite](https://dl.ui.com/qsg/ES-24-Lite/ES-24-Lite_EN.html) | Switch | 24 Gigabit ports and two SFP ports |
+| [![Synology RT2600ac](/images/hardware/previous-synology-rt2600ac.jpeg)](/images/hardware/previous-synology-rt2600ac.jpeg) | [Synology RT2600ac](https://www.synology.com/en-global/products/RT2600ac) | Router | A router from my earlier home network |
+| [![Synology MR2200ac](/images/hardware/previous-synology-mr2200ac.jpeg)](/images/hardware/previous-synology-mr2200ac.jpeg) | [Synology MR2200ac](https://www.synology.com/en-global/products/MR2200ac) | Mesh router | Wi-Fi hardware from an older setup |
+| [![Synology DiskStation](/images/hardware/previous-synology-diskstation.jpeg)](/images/hardware/previous-synology-diskstation.jpeg) | Synology DiskStation | 5 bays | One of my earlier NAS systems |
+| [![Synology RX1217](/images/hardware/previous-synology-rx1217.jpeg)](/images/hardware/previous-synology-rx1217.jpeg) | [Synology RX1217](https://www.synology.com/en-global/products/RX1217) | 12 bays | An expansion unit for a Synology RackStation |
+| [![Synology M2D18](/images/hardware/previous-synology-m2d18.jpeg)](/images/hardware/previous-synology-m2d18.jpeg) | [Synology M2D18](https://www.synology.com/en-us/products/M2D18) | SSD adapter | Two M.2 SSD slots for a supported NAS |
+| [![WD Ultrastar DC HC550 18 TB](/images/hardware/previous-wd-ultrastar-hc550-18tb.jpeg)](/images/hardware/previous-wd-ultrastar-hc550-18tb.jpeg) | [WD Ultrastar DC HC550 18 TB](https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/data-center-drives/ultrastar-dc-hc500-series/data-sheet-ultrastar-dc-hc550.pdf) | Hard drive | An 18 TB SATA drive from an older setup |
+| [![Minisforum UM773 Lite](/images/hardware/previous-minisforum-um773-lite.jpeg)](/images/hardware/previous-minisforum-um773-lite.jpeg) | [Minisforum UM773 Lite](https://store.minisforum.com/products/minisforum-um773-lite-mini-pc) | Mini PC | An earlier mini PC with a Ryzen 7 7735HS |
+| [![ATEN MasterView LCD KVM](/images/hardware/previous-aten-lcd-console.jpeg)](/images/hardware/previous-aten-lcd-console.jpeg) | [ATEN MasterView LCD KVM](https://www.aten.com/global/en/products/kvm/lcd-kvm-switches/) | Rack console | A screen, keyboard, and touchpad in the rack |
+| [![OnePlus Android phone](/images/hardware/previous-oneplus-phone.jpeg)](/images/hardware/previous-oneplus-phone.jpeg) | OnePlus Android phone | Phone | A short switch from iPhone to Android |
+| [![APC rackmount UPS](/images/hardware/previous-apc-ups.jpeg)](/images/hardware/previous-apc-ups.jpeg) | APC rackmount UPS | UPS | Backup power in an older setup |
+| [![Rackmount server case with drive bays](/images/hardware/previous-rackmount-case-open.jpeg)](/images/hardware/previous-rackmount-case-open.jpeg) | Rackmount server case with drive bays | Server case | An older case with a lockable front door |
+
+### X-Case 24-bay storage servers
+
+I bought these two storage server cases from X-Case in the UK. They were made in China and each has 24 drive bays. I used them in an older storage setup.
+
+### Ubiquiti EdgeRouter Pro (ERPro-8)
+
+The EdgeRouter Pro is an older router from Ubiquiti's EdgeMAX range. It runs EdgeOS and has eight Gigabit routing ports. Two of those are combination RJ45/SFP ports. These are 1 Gb/s SFP ports, not the 10 Gb/s SFP+ connections in my current setup.
+
+### UniFi Security Gateway Pro (USG-PRO-4)
+
+The USG-PRO-4 is a rackmount gateway from an earlier UniFi setup. It is managed through the UniFi Controller. It has two Gigabit LAN ports and two Gigabit WAN ports with RJ45/SFP options.
+
+### UniFi Cloud Key Gen2
+
+The Cloud Key Gen2 ran the UniFi controller in an earlier setup. It gave me a separate device for managing the UniFi network. The small display showed its status.
+
+### Ubiquiti EdgeSwitch 24 Lite
+
+I used this EdgeSwitch before my current switches. It has 24 Gigabit Ethernet ports and two 1 Gb/s SFP ports. It is part of Ubiquiti's EdgeMAX range and is managed separately from UniFi.
+
+### Synology RT2600ac and MR2200ac
+
+I also used Synology routers in my home network. The RT2600ac is a dual-band Wi-Fi 5 router with four external antennas. The smaller MR2200ac is a tri-band Wi-Fi 5 mesh router. Both use Synology Router Manager, or SRM, for their settings.
+
+### Synology DiskStation
+
+This five-bay DiskStation was one of my earlier NAS systems. I managed it through Synology's DSM software. It was part of my storage setup before the equipment I use today.
+
+### Synology RX1217
+
+I also used this 12-bay rackmount expansion unit. It adds drive bays to a compatible Synology RackStation. It needs a connected NAS and does not run as a separate server.
+
+### Synology M2D18
+
+This PCIe adapter adds two M.2 SSD slots to supported Synology NAS models. It is used for SSD cache. Support for SATA or NVMe SSDs depends on the NAS model.
+
+### WD Ultrastar DC HC550 18 TB
+
+I used WD Ultrastar drives in an earlier storage setup. The one in the photo is an 18 TB DC HC550, model WUH721818ALE6L4. It is a 3.5-inch hard drive with a SATA 6 Gb/s connection.
+
+### Minisforum UM773 Lite
+
+I bought the UM773 Lite as a test system to see if Minisforum was a good choice for me. It has an AMD Ryzen 7 7735HS processor. I now use four Minisforum MS-01 systems as my Proxmox nodes.
+
+### ATEN MasterView LCD KVM
+
+I used this pull-out console to work on servers at the rack. It combines a screen, keyboard, touchpad, and KVM switch. KVM means keyboard, video, and mouse. It lets one console control several connected computers.
+
+### OnePlus Android phone
+
+I used this OnePlus for a while between iPhones. It was a good Android phone, but I still preferred using Apple devices. In the end, I went back to the iPhone.
+
+### APC rackmount UPS
+
+I also used this APC rackmount UPS in an older setup. It provided backup power during a power cut.
+
+### Rackmount server case with drive bays
+
+This is another rackmount case from my older hardware. With the front door open, you can see the drive bays and the front fan. I no longer know the brand or model.
+
 ---
 
 You can read more about my homelab and see photos of my older setups on the [homelab page](/homelab).
