@@ -127,3 +127,19 @@
 .imageFrame:has(.image[alt="Samsung 980 NVMe 1 TB"]) {
   background: white;
 }
+
+/* Personal photos from earlier setups need more room than product cutouts. */
+.imageFrame:has(.image[src*="previous-"]) {
+  height: 16rem;
+}
+
+.image[src*="previous-"] {
+  object-fit: contain;
+  padding: 0;
+}
+
+@media (min-width: 640px) {
+  .grid:has(.image[src*="previous-"]) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
