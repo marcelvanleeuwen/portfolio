@@ -1,40 +1,40 @@
 # RunOnFlux
 
-I have been running FluxNodes for several years. They run in production as part of my homelab and provide server resources to the Flux network. This page explains what the project does and why I take part in it.
+I have run FluxNodes for several years. They are part of my production homelab and provide resources to the Flux network. Here is what Flux does and why I run these nodes.
 
 ## What is Flux?
 
 [Flux](https://runonflux.com/) is a cloud computing project. People use it to host websites, applications, and other services. The hardware comes from independent server owners around the world.
 
-With a traditional cloud provider, you rent resources from one company. Flux takes a different approach: many operators contribute their own servers to a shared network. This is what the project means by a decentralized cloud.
+Server owners add their hardware to a shared network. Flux calls this a decentralized cloud because the servers are run by different operators.
 
 ## How does FluxCloud work?
 
-FluxCloud is the part of the project used to deploy and manage applications. It supports Docker containers, so developers can package their application with the software it needs to run.
+FluxCloud lets users deploy and manage applications in Docker containers. A container packages an application with the software it needs.
 
-The network places these applications on FluxNodes. Applications can run on several nodes, which helps keep them available if one server goes offline. The exact setup depends on the application and its needs.
+These containers run on FluxNodes. An application can run on several nodes to help keep it available if a server goes offline. The setup depends on the application.
 
-There is also a marketplace with ready-made applications. This gives users a starting point without having to build every container themselves. You can explore it on the [FluxCloud website](https://cloud.runonflux.com/).
+The [FluxCloud marketplace](https://cloud.runonflux.com/) has ready-made applications, so users do not always need to build their own container.
 
 ## What is a FluxNode?
 
-A FluxNode is a server that contributes processing power, memory, storage, and network capacity. Together, these servers provide the hardware behind FluxCloud.
+A FluxNode provides processing power, memory, storage, and network capacity for FluxCloud.
 
-Nodes must meet the network's hardware and connection requirements and pass performance checks. Operators need to keep their systems online and working properly. In return, eligible operators receive rewards in FLUX, the project's cryptocurrency.
+Nodes need to meet hardware and connection requirements and pass performance checks. Operators keep them online and working. Eligible operators receive rewards in FLUX, the project's cryptocurrency.
 
-The official [FluxNode documentation](https://docs.runonflux.com/fluxnodes/what-are-fluxnodes/) explains the node types, software options, and requirements. I use the official documentation for current details because these can change.
+The [FluxNode documentation](https://docs.runonflux.com/fluxnodes/what-are-fluxnodes/) lists the node types, software, and current requirements.
 
 ## Why I run FluxNodes
 
-I'm a fan of the RunOnFlux project. I've always enjoyed system administration: working with servers, Linux, networking, and containers. Running FluxNodes gives me a chance to take on that role and put those skills to use, while supporting a network that hosts other people's applications.
+I am a fan of RunOnFlux. I enjoy system administration, especially working with Linux, servers, networks, and containers. Running FluxNodes lets me do that work and contribute to the project.
 
-My nodes are part of my production setup. Keeping them online, checking their status, and looking after the systems is part of managing my homelab. I enjoy the practical side of it: setting things up, solving problems, and learning how the different parts work together.
+My nodes run in production. I check their status, install updates, and fix problems to keep them online. I enjoy managing the servers and learning from the work.
 
 You can read more about my setup on the [homelab page](/homelab) and see the equipment I use on the [hardware page](/hardware).
 
 ## Game servers on Flux
 
-Flux also offers [game server hosting](https://runonflux.com/games/). You can rent a server for a group of friends or a gaming community, without running the game server on your own PC at home.
+Flux offers [game server hosting](https://runonflux.com/games/) for friends and gaming communities. You can rent a server instead of running one on your own PC.
 
 Some examples are:
 
@@ -47,17 +47,17 @@ Some examples are:
 
 There are more games too, including Project Zomboid, Enshrouded, Satisfactory, and Factorio. The [games page](https://runonflux.com/games/) has the full list, plans, and setup guides.
 
-You choose a game, a plan, and a server region. The dashboard lets you manage the server, and backups are included. Features such as mods, crossplay, and player limits depend on the game and plan. Choosing a region near your players can help reduce lag.
+Choose a game, plan, and region, then manage the server through the dashboard. Backups are included. Mods, crossplay, and player limits depend on the game and plan. A nearby region can help reduce lag.
 
-These game servers use the same Flux network as other applications. I like this as a practical example of what the project does: people can use the network to play together, while node operators provide the hardware behind it.
+Game servers are one use of the Flux network. Players use the servers, and node operators provide the hardware.
 
 ## Whitepaper
 
-The [official Flux whitepaper](https://whitepaper.app.runonflux.io/) goes into much more detail about the project and its technical design. It is a good place to look if you want to understand more than this short introduction covers.
+The [Flux whitepaper](https://whitepaper.app.runonflux.io/) explains the project and its technical design in more detail.
 
 ## Community and useful links
 
-The [official Flux Discord server](https://discord.com/invite/runonflux) is a place to follow announcements, ask questions, and talk with other node operators and users.
+Join the [Flux Discord server](https://discord.com/invite/runonflux) for announcements, questions, and conversations with other users and node operators.
 
 - [Official Flux website](https://runonflux.com/)
 - [FluxCloud](https://cloud.runonflux.com/)
