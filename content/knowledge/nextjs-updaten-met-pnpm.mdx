@@ -2,12 +2,14 @@
 title: "Update Next.js with pnpm and Git"
 summary: "Update Next.js with pnpm, test the website, and use a GitHub pull request to merge the changes."
 category: "Web Development"
-updatedAt: "2026-10-21"
+updatedAt: "2026-12-08"
 ---
 
 This guide shows how to update a Next.js website with pnpm and Git. First, make the update on a separate branch. Then test the website, merge the changes, and deploy it again.
 
-This example updates Next.js from 16.1.1 to 16.4.2. For a different update, change the version numbers and read the release notes.
+I updated this website from Next.js 16.5.0 to 16.5.1 on 8 December 2026. I also updated eslint-config-next to 16.5.1. Lint and the production build passed, and all six main pages loaded locally.
+
+The commands below use these versions. For a later update, check the available version and read the release notes first.
 
 ## 1. Open your project
 
@@ -45,11 +47,18 @@ If you have already updated the packages locally, create the update branch in yo
 
 ## 3. Update Next.js
 
+Check the latest stable versions:
+
+```bash
+pnpm view next version
+pnpm view eslint-config-next version
+```
+
 Update Next.js and its ESLint package to the same version:
 
 ```bash
-pnpm add --save-exact next@16.4.2
-pnpm add -D --save-exact eslint-config-next@16.4.2
+pnpm add --save-exact next@16.5.1
+pnpm add -D --save-exact eslint-config-next@16.5.1
 ```
 
 These commands update two files:
@@ -69,12 +78,12 @@ Run these commands one at a time:
 
 ```bash
 pnpm lint
-pnpm build
+pnpm exec next build --webpack
 pnpm audit
 ```
 
 - `pnpm lint` checks your code for lint errors.
-- `pnpm build` creates the production build.
+- `pnpm exec next build --webpack` creates the production build with webpack. This is the build command I used for this update.
 - `pnpm audit` checks for known security issues in your packages.
 
 Fix errors before you publish the update. Read any warnings too. A warning does not always stop the build, but it may need attention later.
@@ -117,7 +126,7 @@ Save the package update in Git and push it to GitHub:
 
 ```bash
 git add package.json pnpm-lock.yaml
-git commit -m "Update Next.js to 16.4.2"
+git commit -m "Update Next.js to 16.5.1"
 git push -u origin update-nextjs
 ```
 
@@ -131,7 +140,7 @@ Open your repository on GitHub. You will usually see a message about your `updat
 
 1. Click **Compare & pull request**.
 2. Check that the base branch is `main` and the compare branch is `update-nextjs`.
-3. Use the title `Update Next.js to 16.4.2`.
+3. Use the title `Update Next.js to 16.5.1`.
 4. Describe the checks you ran and any security warnings that remain.
 5. Click **Create pull request**.
 6. Review the changed files and any automatic checks.
@@ -149,7 +158,7 @@ A pnpm deployment often includes these build commands:
 
 ```bash
 pnpm install --frozen-lockfile
-pnpm build
+pnpm exec next build --webpack
 ```
 
 The `--frozen-lockfile` option uses the saved package versions and does not change the lockfile.
