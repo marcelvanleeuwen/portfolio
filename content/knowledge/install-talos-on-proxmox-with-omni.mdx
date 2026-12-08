@@ -7,7 +7,7 @@ updatedAt: "2026-10-21"
 
 This guide builds a small Kubernetes homelab with one Talos virtual machine on Proxmox. Omni manages the installation and cluster configuration. On a MacBook, we install the tools with Homebrew and connect using kubectl.
 
-This setup used Talos 1.13.10 and an existing hosted Omni account. The guide does not cover installing an Omni server. For other versions, check which Talos and Kubernetes versions Omni supports. Menu names and settings may also differ.
+This setup used Talos 1.13.10 and an existing hosted Omni account. The guide does not cover installing an Omni server. For other versions, check the [Omni Support Matrix](https://docs.siderolabs.com/omni/getting-started/support-matrix) for supported Talos and Kubernetes versions. Menu names and settings may also differ.
 
 ## 1. Understand the setup
 
@@ -33,7 +33,7 @@ Open your Omni environment and start the installation media wizard.
 4. Select the system extensions you need.
 5. Save your choices and download the **ISO**. In this example, the filename is `nocloud-amd64.iso`.
 
-Use the image generated for your own Omni environment so the machine can register with it. [Omni Getting Started](https://omni.siderolabs.com/tutorials/getting_started)
+Use the image generated for your own Omni environment so the machine can register with it. [Omni Getting Started](https://docs.siderolabs.com/omni/getting-started/getting-started)
 
 ### Which extensions do you need?
 
@@ -70,11 +70,13 @@ Use these settings as a starting point:
 | System disk | For example, 40 GB |
 | Network | VirtIO, connected to your LAN bridge |
 
+Choose **VirtIO SCSI** in the controller menu. **VirtIO SCSI Single** can cause bootstrap to hang.
+
 The 40 GB disk is an example, not the official minimum. Follow the controller guidance for your Talos release. If you included `qemu-guest-agent`, enable **VM → Options → QEMU Guest Agent** in Proxmox. [Talos Proxmox guide](https://docs.siderolabs.com/talos/v1.13/platform-specific-installations/virtualized-platforms/proxmox)
 
 Start the VM from the ISO and open its console. The Talos dashboard should display its version, IP address, and SideroLink connection. A DHCP reservation is useful for keeping the VM's address predictable.
 
-Return to **Omni → Machines**. Wait for the machine to appear as available. If it does not, check network connectivity, DNS, time synchronization, and access to your Omni endpoints. [Omni Getting Started](https://omni.siderolabs.com/tutorials/getting_started)
+Return to **Omni → Machines**. Wait for the machine to appear as available. If it does not, check network connectivity, DNS, time synchronization, and access to your Omni endpoints. [Omni Getting Started](https://docs.siderolabs.com/omni/getting-started/getting-started)
 
 ## 4. Create the cluster
 
@@ -126,7 +128,7 @@ kubectl version --client
 kubectl oidc-login --help
 ```
 
-Omni also offers the `siderolabs/tap/sidero-tools` Homebrew bundle for its management tools. This guide uses the individual packages. [Omni tool installation](https://omni.siderolabs.com/how-to-guides/install-and-configure-omnictl), [kubelogin installation](https://github.com/int128/kubelogin)
+Omni also offers the `siderolabs/tap/sidero-tools` Homebrew bundle for its management tools. This guide uses the individual packages. [Omni tool installation](https://docs.siderolabs.com/omni/getting-started/install-and-configure-omnictl), [kubelogin installation](https://github.com/int128/kubelogin)
 
 ## 6. Download your kubeconfig
 
@@ -150,7 +152,7 @@ kubectl get nodes
 kubectl get pods -A
 ```
 
-A browser window may open for authentication. Sign in with the account you use for Omni. Kubernetes requests use the endpoint and authentication configured by Omni. A healthy node should eventually show **Ready**. [Use kubectl with Omni](https://omni.siderolabs.com/how-to-guides/use-kubectl-with-omni)
+A browser window may open for authentication. Sign in with the account you use for Omni. Kubernetes requests use the endpoint and authentication configured by Omni. A healthy node should eventually show **Ready**. [Use kubectl with Omni](https://docs.siderolabs.com/omni/getting-started/use-kubectl-with-omni)
 
 ### Use the configuration in new Terminal windows
 
@@ -224,3 +226,12 @@ On a single control-plane node, check the scheduling patch from step 4. Other po
 ## Next steps
 
 You can now manage the Talos VM through Omni and use kubectl from your Mac. NFS storage still needs its own setup in Kubernetes. Adding an extension does not create a StorageClass or PersistentVolumeClaim. You will need to set up a storage provisioner or CSI driver separately.
+
+## References
+
+- [Getting started with Omni](https://docs.siderolabs.com/omni/getting-started/getting-started)
+- [Omni Support Matrix](https://docs.siderolabs.com/omni/getting-started/support-matrix)
+- [Create a cluster in Omni](https://docs.siderolabs.com/omni/getting-started/create-a-cluster)
+- [Talos 1.13 on Proxmox](https://docs.siderolabs.com/talos/v1.13/platform-specific-installations/virtualized-platforms/proxmox)
+- [Enable workloads on Talos control-plane nodes](https://docs.siderolabs.com/talos/v1.13/deploy-and-manage-workloads/workloads-on-controlplane)
+- [Use kubectl with Omni](https://docs.siderolabs.com/omni/getting-started/use-kubectl-with-omni)

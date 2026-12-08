@@ -14,6 +14,7 @@ This guide uses a Mac, an existing Talos cluster, and a GitHub repository. The e
 - A working Kubernetes cluster and cluster-admin access.
 - A kubeconfig that lets your Mac connect to the cluster.
 - Homebrew and Git installed on your Mac.
+- `kubectl` installed on your Mac. See [Install kubectl on management machine](/knowledge/install-kubectl-on-macos).
 - A GitHub account with administration permissions on the repository.
 - Network access from your Mac and cluster to the required GitHub and container registry endpoints. This example uses SSH to GitHub for synchronization.
 
@@ -231,16 +232,26 @@ This Git login is separate from the token Flux requests during bootstrap. For a 
 
 ### Src refspec main does not match any
 
-A new local repository without commits does not yet have a branch that can be pushed. Create the first commit:
+Git cannot find a local `main` branch to push. Check the current branch and whether it has a commit:
 
 ```bash
-echo "# Kubernetes cluster" > README.md
-git add README.md
-git commit -m "Initial commit"
-git push -u origin main
+git branch --show-current
+git log -1 --oneline
 ```
 
-Use this example only for a new, empty repository without a README. You do not need this step for the bootstrap instructions above, because Flux makes the first commit.
+If the remote already has a `main` branch, clone the repository or update your local checkout as described in step 7.
+
+For a new repository with an empty remote, create an initial commit if there are no commits yet. Use an existing README if you have one.
+
+```bash
+if [ ! -e README.md ]; then
+  echo "# Kubernetes cluster" > README.md
+fi
+git add README.md
+git commit -m "Initial commit"
+```
+
+If your current branch has a different name and you want to use it as `main`, rename it with `git branch -m main`. Then run `git push -u origin main`. Flux creates the initial commit during the bootstrap described above.
 
 ### Flux pods remain Pending
 

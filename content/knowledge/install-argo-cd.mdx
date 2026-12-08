@@ -5,6 +5,14 @@ category: "Kubernetes"
 updatedAt: "2026-12-06"
 ---
 
+## Before you start
+
+Make sure `kubectl` can reach your cluster and that you have permission to create cluster-wide resources. Check that you are using the right context:
+
+```sh
+kubectl config current-context
+```
+
 ## Install the command-line tool
 
 On your Mac, run:
@@ -15,11 +23,19 @@ brew install argocd
 
 ## Install Argo CD in the cluster
 
+These steps are for a fresh installation. The manifest comes from the moving `stable` branch. For production, use a specific Argo CD release.
+
 ```sh
 kubectl create namespace argocd
 ```
 ```sh
 kubectl apply -n argocd --server-side --force-conflicts -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
+```
+
+Wait until the Argo CD server is ready:
+
+```sh
+kubectl rollout status deployment/argocd-server -n argocd --timeout=5m
 ```
 
 ## Connect to Argo CD
@@ -30,22 +46,43 @@ Use port forwarding to connect from your computer without exposing the service o
 kubectl port-forward svc/argocd-server -n argocd 8080:443
 ```
 
+Keep the port forward running and open a second terminal for the remaining commands.
+
 Argo CD creates an initial password for the `admin` account. It is stored in the `argocd-initial-admin-secret` Secret in the `argocd` namespace. Show it with:
 
 ```sh
 argocd admin initial-password -n argocd
 ```
 
-Log in from the terminal:
+Log in as `admin` using the password you just retrieved. The default installation uses a self-signed certificate. The `--insecure` flag skips certificate verification for this local connection.
 
 ```sh
-argocd login localhost:8080 --insecure
+argocd login localhost:8080 --username admin --insecure
+```
+
+Change the admin password, then remove the secret that holds the initial password:
+
+```sh
+argocd account update-password
+kubectl delete secret argocd-initial-admin-secret -n argocd
 ```
 
 ## Add a repository
 
-Replace the example repository address and key path with your own:
+For a private repository on GitHub, add a read-only deploy key to the repository. Replace the example address and key path with your repository address and the matching private key.
 
 ```sh
-argocd repo add git@github.com:repo/repo.git --ssh-private-key-path ~/.ssh/id_ed25519 --upsert
+argocd repo add git@github.com:OWNER/REPOSITORY.git --ssh-private-key-path ~/.ssh/argocd_deploy_key
 ```
+
+Check that the repository connection shows as successful:
+
+```sh
+argocd repo list
+```
+
+## References
+
+- [Argo CD Getting Started](https://argo-cd.readthedocs.io/en/stable/getting_started/)
+- [Install the Argo CD CLI](https://argo-cd.readthedocs.io/en/stable/cli_installation/)
+- [Connect a private repository](https://argo-cd.readthedocs.io/en/stable/user-guide/private-repositories/)
