@@ -2,12 +2,12 @@
 title: "Install and Configure FluxCD"
 summary: "Install FluxCD on a bare-metal Kubernetes cluster, connect it to GitHub, and apply your first configuration from Git."
 category: "Kubernetes"
-updatedAt: "2026-12-12"
+updatedAt: "2026-12-13"
 ---
 
 FluxCD keeps your Kubernetes cluster in sync with configuration stored in Git. Commit a Kubernetes manifest, and Flux fetches the change and applies it to the cluster. This approach is called GitOps.
 
-This guide uses my bare-metal Kubernetes setup on Ubuntu Server, installed with kubeadm. I run the Flux commands from my Mac and store the cluster configuration on GitHub. The examples use `marcelvanleeuwen/k8s-cluster` and the cluster directory `homelab`. Replace these names to match your environment.
+This guide uses my bare-metal Kubernetes setup on Ubuntu Server, installed with kubeadm. I run the Flux commands from my Mac and store the cluster configuration on GitHub. The examples use `marcelvanleeuwen/gitops` and the cluster directory `clusters/production`. Replace these names to match your environment.
 
 ## 1. Prerequisites
 
@@ -63,7 +63,7 @@ Fix any failed checks before continuing. These checks also confirm that your Kub
 
 ## 4. Prepare GitHub
 
-Create a private GitHub repository named `k8s-cluster` if it does not already exist. You can also reuse an existing repository.
+Create a private GitHub repository named `gitops` if it does not already exist. You can also reuse an existing repository.
 
 Create the repository first. You can then give the token access to just that repository.
 
@@ -73,7 +73,7 @@ Open [GitHub → New fine-grained token](https://github.com/settings/personal-ac
 
 1. Give the token a name, such as **Flux bootstrap**, and choose an appropriate expiration date.
 2. Select your account as the **Resource owner**.
-3. Under **Repository access**, select only `k8s-cluster`.
+3. Under **Repository access**, select only `gitops`.
 4. Set **Administration** to **Read and write**.
 5. Set **Contents** to **Read and write**. **Metadata** automatically receives read access.
 6. Click **Generate token** and copy the secret value using the copy icon.
@@ -89,9 +89,9 @@ Run this in the terminal where you set up your kubeconfig:
 ```bash
 flux bootstrap github \
   --owner=marcelvanleeuwen \
-  --repository=k8s-cluster \
+  --repository=gitops \
   --branch=main \
-  --path=homelab \
+  --path=clusters/production \
   --personal \
   --token-auth=false
 ```
@@ -107,17 +107,18 @@ When you see `Please enter your GitHub personal access token (PAT):`, paste only
 | `--personal` | Repository belongs to a personal account; omit this for an organization |
 | `--token-auth=false` | Use an SSH deploy key for access from the cluster |
 
-`--path=homelab` points to the `homelab` directory at the root of the repository. In your local clone, this is `k8s-cluster/homelab`. The directory does not need to exist before bootstrap. For a second cluster, you could use a separate directory such as `test`.
+`--path=clusters/production` points to the `production` directory inside `clusters` in the repository. In your local clone, this is `gitops/clusters/production`. The directory does not need to exist before bootstrap. For a second cluster, you could use `clusters/test`.
 
 Bootstrap commits the Flux manifests to Git, installs the controllers in `flux-system`, and configures synchronization. The repository will contain:
 
 ```text
-k8s-cluster/
-└── homelab/
-    └── flux-system/
-        ├── gotk-components.yaml
-        ├── gotk-sync.yaml
-        └── kustomization.yaml
+gitops/
+└── clusters/
+    └── production/
+        └── flux-system/
+            ├── gotk-components.yaml
+            ├── gotk-sync.yaml
+            └── kustomization.yaml
 ```
 
 ## 6. Verify the installation
@@ -148,8 +149,8 @@ If you do not have a local clone yet, install and configure the GitHub CLI, then
 brew install gh
 gh auth login --hostname github.com --git-protocol https --web
 gh auth setup-git
-gh repo clone marcelvanleeuwen/k8s-cluster
-cd k8s-cluster
+gh repo clone marcelvanleeuwen/gitops
+cd gitops
 ```
 
 If you already have a local clone, open that directory and fetch the bootstrap commit:
@@ -161,7 +162,7 @@ git pull --ff-only origin main
 
 ### Add a manifest and Kustomize configuration
 
-Create `homelab/demo-namespace.yaml` with:
+Create `clusters/production/demo-namespace.yaml` with:
 
 ```yaml
 apiVersion: v1
@@ -172,7 +173,7 @@ metadata:
     app.kubernetes.io/managed-by: flux
 ```
 
-Also create `homelab/kustomization.yaml` with:
+Also create `clusters/production/kustomization.yaml` with:
 
 ```yaml
 apiVersion: kustomize.config.k8s.io/v1beta1
@@ -191,8 +192,8 @@ The `kustomization.yaml` file lists the files Kustomize should use. The Flux `Ku
 Run these commands from the repository root:
 
 ```bash
-kubectl kustomize ./homelab
-git add homelab/demo-namespace.yaml homelab/kustomization.yaml
+kubectl kustomize ./clusters/production
+git add clusters/production/demo-namespace.yaml clusters/production/kustomization.yaml
 git commit -m "Add GitOps demo namespace"
 git push origin main
 flux reconcile kustomization flux-system --with-source
