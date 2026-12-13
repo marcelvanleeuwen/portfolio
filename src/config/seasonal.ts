@@ -1,5 +1,5 @@
 // Set to false to completely disable the Christmas decorations on the homepage.
-export const CHRISTMAS_THEME_ENABLED = false;
+export const CHRISTMAS_THEME_ENABLED = true;
 
 // Set to true to enable the New Year decorations on the homepage.
 // New Year takes priority if both themes are enabled.
