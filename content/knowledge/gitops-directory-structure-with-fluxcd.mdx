@@ -1,0 +1,108 @@
+---
+title: "GitOps Folder Structure for a Homelab"
+summary: "How to split Kubernetes files between a public and a private GitHub repository."
+category: "Kubernetes"
+updatedAt: "2026-12-12"
+---
+
+This layout uses two GitHub repositories for one Kubernetes cluster. The cluster setup and Uptime Kuma go in `gitops`. Sonarr, Radarr, SABnzbd and Prowlarr go in `gitops-private`.
+
+## 1. Public repository
+
+```text
+gitops/
+├── .github/
+│   └── workflows/
+│       └── validate.yaml
+├── clusters/
+│   └── production/
+│       ├── flux-system/
+│       │   ├── gotk-components.yaml
+│       │   ├── gotk-sync.yaml
+│       │   └── kustomization.yaml
+│       ├── infrastructure.yaml
+│       ├── apps.yaml
+│       └── private.yaml
+├── infrastructure/
+│   ├── controllers/
+│   │   ├── cert-manager/
+│   │   ├── traefik/
+│   │   ├── metallb/
+│   │   ├── longhorn/
+│   │   └── kustomization.yaml
+│   └── configs/
+│       ├── cert-manager/
+│       ├── traefik/
+│       ├── metallb/
+│       └── kustomization.yaml
+├── apps/
+│   ├── monitoring/
+│   │   ├── grafana/
+│   │   ├── prometheus/
+│   │   ├── loki/
+│   │   └── kustomization.yaml
+│   ├── home-automation/
+│   │   ├── home-assistant/
+│   │   ├── mosquitto/
+│   │   ├── zigbee2mqtt/
+│   │   └── kustomization.yaml
+│   ├── homepage/
+│   ├── uptime-kuma/
+│   └── kustomization.yaml
+├── .gitignore
+├── .sops.yaml
+├── renovate.json
+└── README.md
+```
+
+- `clusters/production/` lists what runs on the cluster. The file `private.yaml` points to the private repository. Anyone can see its URL.
+- `infrastructure/controllers/` holds the files that install MetalLB and other controllers.
+- `infrastructure/configs/` holds their settings. For example, the MetalLB IP address pool goes in `configs/metallb/`.
+- `apps/` contains the public apps. Homepage and Uptime Kuma each have their own folder directly under `apps/`.
+
+## 2. Private repository
+
+```text
+gitops-private/
+└── apps/
+    ├── kustomization.yaml
+    └── media/
+        ├── sonarr/
+        ├── radarr/
+        ├── sabnzbd/
+        ├── prowlarr/
+        └── kustomization.yaml
+```
+
+List the private apps in `gitops-private/apps/media/kustomization.yaml`:
+
+```yaml
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - sonarr/
+  - radarr/
+  - sabnzbd/
+  - prowlarr/
+```
+
+Keep passwords, API keys and private SSH keys out of both repositories unless you encrypt them first.
+
+## 3. Files for one app
+
+Keep each app’s files together. For example, the Uptime Kuma folder in the public repository looks like this:
+
+```text
+gitops/apps/uptime-kuma/
+├── deployment.yaml
+├── service.yaml
+├── ingress.yaml
+├── pvc.yaml
+└── kustomization.yaml
+```
+
+The app’s `kustomization.yaml` lists the files in this folder. The parent file, `apps/kustomization.yaml`, lists `homepage/` and `uptime-kuma/` alongside the other folders.
+
+To add another private media app, create its folder under `gitops-private/apps/media/`. Add the folder name to the private media list above.
+
+For installation steps, see [Install and Configure FluxCD](/knowledge/fluxcd-installeren-en-configureren).
