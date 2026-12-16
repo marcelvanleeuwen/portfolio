@@ -9,3 +9,5 @@ I tried to make IT my job too. In April and May 2025, I did an internship in the
 I use AI to help me learn, write code, and work on this website. I like trying the tools and seeing what they can help me with. I think AI will change a lot at home and at work, including how we find information and do daily tasks. I want to keep learning how to use it.
 
 This website is where I write down what I do and learn. My [blog](/blog) has posts about my homelab, IT, and everyday life. The [wiki](/knowledge) has instructions and notes I use when I need to look something up.
+
+This website runs on [FluxCloud](/flux) using Orbit. It checks my [GitHub repository](https://github.com/marcelvanleeuwen/portfolio) every six hours for changes. When it finds a new commit, Orbit builds the site and puts the new version online if the build succeeds.
