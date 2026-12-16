@@ -1,0 +1,18 @@
+---
+title: "My install guide now covers Kubernetes 1.38"
+publishedAt: "2026-12-16"
+updatedAt: "2026-12-16"
+author: "MvL"
+summary: "My bare-metal install guide now covers Kubernetes 1.38 and includes a short containerd check."
+category: "Kubernetes"
+---
+
+I updated my bare-metal installation guide to cover Kubernetes 1.38 instead of Kubernetes 1.37. The changes are available in my wiki and on GitHub.
+
+The guide uses Ubuntu Server, containerd and kubeadm. I changed the package repository to the one for Kubernetes 1.38 and added a check for the CRI plugin in containerd. This plugin lets Kubernetes talk to containerd to start and stop containers.
+
+The rest of the basic setup stays the same.
+
+I keep these notes for my own homelab, but I hope they are useful to others too.
+
+You can find the guide in my [wiki](/knowledge/install-kubernetes-on-ubuntu-with-kubeadm) and on [GitHub](https://github.com/marcelvanleeuwen/kubernetes-documentation/blob/main/install_kubernetes.md).
