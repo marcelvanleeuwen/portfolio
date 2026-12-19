@@ -1,0 +1,110 @@
+---
+title: "Enable Root SSH Access in an LXC Container"
+summary: "Allow root to connect over SSH with a password in a Debian or Ubuntu LXC container."
+category: "Linux"
+updatedAt: "2026-12-19"
+---
+
+Sometimes I need SSH access while setting up an LXC container in my homelab. These steps allow root to log in with a password on a Debian or Ubuntu container that uses systemd.
+
+Use the container console in Proxmox and run the commands as root, inside the container. Do not change the SSH settings on the Proxmox host.
+
+> This allows direct root access with a password. Keep it on a trusted network and do not forward SSH from the internet. For regular use, I prefer a normal user with sudo and an SSH key.
+
+## Check that SSH is installed
+
+If the container does not have an SSH server, install it:
+
+```bash
+apt update
+apt install openssh-server
+systemctl enable --now ssh
+```
+
+Root needs a working password. Set one if needed:
+
+```bash
+passwd
+```
+
+## Edit the SSH settings
+
+Make a backup, then open the configuration:
+
+```bash
+cp -a /etc/ssh/sshd_config /etc/ssh/sshd_config.backup
+nano /etc/ssh/sshd_config
+```
+
+Find these settings and change them to:
+
+```text
+PermitRootLogin yes
+PasswordAuthentication yes
+```
+
+Remove the `#` at the start if the lines are commented out. Keep the settings in the main section, before any `Match` block. Change existing entries rather than adding duplicates.
+
+- `PermitRootLogin yes` allows root to log in over SSH.
+- `PasswordAuthentication yes` allows password authentication. Other account or authentication rules can still block a login.
+
+Save with **Ctrl+O**, press **Enter**, then close nano with **Ctrl+X**.
+
+## Check and restart SSH
+
+Check the configuration first:
+
+```bash
+sshd -t
+```
+
+No output means the syntax check passed. If an error appears, fix it before restarting SSH.
+
+Check the effective settings:
+
+```bash
+sshd -T | grep -E '^(permitrootlogin|passwordauthentication) '
+```
+
+Both should show `yes`. Included files in `/etc/ssh/sshd_config.d/` can take priority over the lines you changed. Check those files if the result is different. A `Match` block can also change the settings for a particular connection.
+
+Restart SSH after the syntax check passes:
+
+```bash
+sshd -t && systemctl restart ssh
+systemctl status ssh --no-pager
+```
+
+Keep the Proxmox console open until you have tested a new connection.
+
+## Connect to the container
+
+From your computer:
+
+```bash
+ssh root@192.168.1.50
+```
+
+Replace `192.168.1.50` with the container's IP address. Enter the root password when asked.
+
+If it fails, check the IP address, firewall rules and SSH service. For recent SSH messages, run this inside the container:
+
+```bash
+journalctl -u ssh -n 50 --no-pager
+```
+
+## Turn off root password login later
+
+Once SSH key access works, change the root setting to:
+
+```text
+PermitRootLogin prohibit-password
+```
+
+This blocks root password and keyboard-interactive login while still allowing SSH keys. Use `PermitRootLogin no` to block root SSH login completely.
+
+Run `sshd -t` and restart SSH again after changing the setting. Test your normal user or key access before closing the console.
+
+## Reference
+
+- [Ubuntu OpenSSH server documentation](https://ubuntu.com/server/docs/how-to/security/openssh-server/)
